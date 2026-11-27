@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Service Model Quiz | Demo project</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header><a href="../index.html#projects">Back to portfolio</a></header>
+<main>
+<h1>Cloud Service Model Quiz</h1>
+<p>Decide whether each example is IaaS (infrastructure), PaaS (platform) or SaaS (software).</p>
+<p id="progress" class="small"></p>
+<p id="question" class="result"></p>
+<div class="row-actions" id="options"></div>
+<p id="feedback" role="status"></p>
+<button id="next" type="button" hidden>Next question</button>
+<p class="small">Demo project in Ali Akhar's portfolio, built with AI assistance.</p>
+</main>
+<script>
+const questions = [
+  ["You rent a virtual machine and install the operating system and software yourself.", "IaaS", "You manage the OS, while the provider manages the physical hardware."],
+  ["You use a web-based email service in your browser.", "SaaS", "The provider runs the whole application for you."],
+  ["You upload your application code and the platform runs it without you managing servers.", "PaaS", "The platform handles the runtime and the servers."],
+  ["You create virtual networks and attach block storage to your servers.", "IaaS", "Networks and storage are basic infrastructure resources."],
+  ["Your team edits documents together in an online office app.", "SaaS", "It is finished software delivered over the internet."],
+  ["A managed application platform gives developers a ready runtime and deployment tools.", "PaaS", "Developers focus on code; the platform provides the environment."]
+];
+const $ = (id) => document.getElementById(id);
+let i = 0, score = 0;
+function show() {
+  const [q, answer, why] = questions[i];
+  $("progress").textContent = `Question ${i + 1} of ${questions.length}`;
+  $("question").textContent = q; $("feedback").textContent = ""; $("next").hidden = true;
+  $("options").textContent = "";
+  ["IaaS", "PaaS", "SaaS"].forEach((o) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "plain"; b.textContent = o;
+    b.onclick = () => {
+      const ok = o === answer; if (ok) score++;
+      $("feedback").textContent = `${ok ? "Correct." : `Not quite. The answer is ${answer}.`} ${why}`;
+      [...$("options").children].forEach((x) => (x.disabled = true));
+      $("next").hidden = false;
+      $("next").textContent = i === questions.length - 1 ? "See score" : "Next question";
+    };
+    $("options").append(b);
+  });
+}
+$("next").onclick = () => {
+  if (i === -1) { i = 0; score = 0; show(); return; }
+  if (++i < questions.length) { show(); return; }
+  $("progress").textContent = ""; $("options").textContent = ""; $("feedback").textContent = "";
+  $("question").textContent = `You scored ${score} out of ${questions.length}.`;
+  $("next").textContent = "Try again"; i = -1;
+};
+show();
+</script>
+</body></html>

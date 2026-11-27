@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ali Akbar | IT Portfolio</title>
+  <meta name="description" content="Professional IT portfolio: skills, projects, education, CV and contact details.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Animated gradient orbs background -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="site-header glass">
+    <div class="wrap bar">
+      <a class="brand" href="#home" data-text="name">Portfolio</a>
+      <div class="tools">
+        <button class="theme-btn" type="button" aria-label="Toggle theme">🌙</button>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      </div>
+      <nav id="menu" aria-label="Main">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#objective">Objective</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#case-study">Case study</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#certifications">Courses</a></li>
+          <li><a href="#achievements">Awards</a></li>
+          <li><a href="#resume">CV</a></li>
+          <li><a href="#profiles">Profiles</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <p class="wrap">Please enable JavaScript to view this portfolio.</p>
+    </noscript>
+
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge glass">✦ Available for internships</span>
+          <h1 id="hero-name" data-text="name"></h1>
+          <p class="headline" data-text="headline"></p>
+          <p class="intro" data-text="intro"></p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#projects">See my projects</a>
+            <a class="btn btn-ghost" data-cv download>Download CV</a>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="portrait glass">
+            <img id="photo" src="assets/Gemini_Generated_Image_qbndfgqbndfgqbnd.jpg" width="320" height="320" alt="Ali Akbar — profile photo">
+          </div>
+          <div class="terminal glass" aria-hidden="true">
+            <div class="terminal-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <p><b>$</b> git commit -m "my portfolio"</p>
+            <p><b>$</b> git push origin main</p>
+            <p class="ok">✓ Deployed to the cloud</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="wrap split glass-card">
+        <h2>About me</h2>
+        <div id="about-body"></div>
+      </div>
+    </section>
+
+    <section id="objective" class="section">
+      <div class="wrap split glass-card accent">
+        <h2>Career objective</h2>
+        <div>
+          <p class="statement" data-text="objective"></p>
+          <p id="specialization"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="wrap split glass-card">
+        <h2>Education</h2>
+        <div id="education-body"></div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="wrap split glass-card">
+        <h2>Technical skills</h2>
+        <div>
+          <p class="note" data-text="skillsNote"></p>
+          <div id="skills-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <div id="projects-body"></div>
+      </div>
+    </section>
+
+    <section id="case-study" class="section">
+      <div class="wrap split glass-card">
+        <h2>Case study</h2>
+        <div id="case-body"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="wrap split glass-card">
+        <h2 data-text="experienceTitle">Academic experience</h2>
+        <div id="experience-body"></div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section">
+      <div class="wrap split glass-card">
+        <h2>Certifications and courses</h2>
+        <div id="certifications-body"></div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="wrap split glass-card">
+        <h2>Achievements and awards</h2>
+        <div id="achievements-body"></div>
+      </div>
+    </section>
+
+    <div id="optional"></div>
+
+    <section id="resume" class="section">
+      <div class="wrap split glass-card accent">
+        <h2>Resume / CV</h2>
+        <div>
+          <p>My current CV in PDF format.</p>
+          <div class="actions">
+            <a class="btn btn-solid" data-cv target="_blank" rel="noopener">View CV</a>
+            <a class="btn btn-ghost" data-cv download>Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profiles" class="section">
+      <div class="wrap split glass-card">
+        <h2>GitHub and professional profiles</h2>
+        <ul id="profiles-body" class="profiles"></ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="wrap split glass-card">
+        <h2>Contact</h2>
+        <div>
+          <p class="statement" data-text="contactInvite"></p>
+          <p>Email: <span id="email"></span></p>
+          <form id="contact-form">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+            <label for="f-subject">Subject</label>
+            <input id="f-subject" name="subject" required>
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="5" required></textarea>
+            <button class="btn btn-solid" type="submit">Open email draft</button>
+            <p class="note" id="form-status" role="status">This opens a draft in your email app. Send it from there.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="glass">
+    <div class="wrap">
+      <p>&copy; <span id="year"></span> <span data-text="name"></span>. All rights reserved.</p>
+      <nav aria-label="Footer">
+        <ul id="footer-links"></ul>
+      </nav>
+      <p><a href="#home">Back to top ↑</a></p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

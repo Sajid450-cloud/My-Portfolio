@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Task Planner | Demo project</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header><a href="../index.html#projects">Back to portfolio</a></header>
+<main>
+<h1>Study Task Planner</h1>
+<p>Add your study tasks, tick them off and see what is left.</p>
+<form id="form">
+  <label for="task">Task</label><input id="task" maxlength="100" required placeholder="Revise cloud service models">
+  <label for="due">Due date (optional)</label><input id="due" type="date">
+  <button>Add task</button>
+</form>
+<p id="count" role="status"></p>
+<ul id="list"></ul>
+<p class="small">Demo project in Ali Akhar's portfolio, built with AI assistance.</p>
+</main>
+<script>
+const KEY = "study-tasks";
+let tasks = [];
+try { const saved = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(saved)) tasks = saved; } catch (e) {}
+const list = document.getElementById("list"), count = document.getElementById("count");
+function save() { try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch (e) {} }
+function render() {
+  list.textContent = "";
+  tasks.forEach((t, i) => {
+    const li = document.createElement("li"), label = document.createElement("label"),
+      box = document.createElement("input"), text = document.createElement("span"), del = document.createElement("button");
+    box.type = "checkbox"; box.checked = t.done;
+    box.onchange = () => { t.done = box.checked; save(); render(); };
+    text.textContent = t.due ? `${t.title} (due ${t.due})` : t.title;
+    if (t.done) li.className = "done";
+    del.type = "button"; del.textContent = "Delete"; del.className = "plain";
+    del.onclick = () => { tasks.splice(i, 1); save(); render(); };
+    label.append(box, text); li.append(label, del); list.append(li);
+  });
+  const left = tasks.filter((t) => !t.done).length;
+  count.textContent = tasks.length ? `${left} of ${tasks.length} tasks left` : "No tasks yet. Add your first one.";
+}
+document.getElementById("form").onsubmit = (e) => {
+  e.preventDefault();
+  const title = e.target.task.value.trim();
+  if (!title) return;
+  tasks.push({ title, due: e.target.due.value, done: false });
+  save(); e.target.reset(); render();
+};
+render();
+</script>
+</body></html>

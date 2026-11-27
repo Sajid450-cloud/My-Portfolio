@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPA Calculator | Demo project</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header><a href="../index.html#projects">Back to portfolio</a></header>
+<main>
+<h1>GPA Calculator</h1>
+<p>Enter the credit hours and grade point (0 to 4) for each course. Use the grade points from your university's grading policy.</p>
+<form id="form">
+  <div id="rows"></div>
+  <div class="row-actions"><button type="button" id="add" class="plain">Add course</button><button>Calculate GPA</button></div>
+</form>
+<p id="result" class="result" role="status"></p>
+<p class="small">Demo project in Ali Akhar's portfolio, built with AI assistance.</p>
+</main>
+<script>
+const rows = document.getElementById("rows"), result = document.getElementById("result");
+let n = 0;
+function addRow() {
+  n++;
+  const d = document.createElement("div"); d.className = "course";
+  d.innerHTML = `<label>Course ${n}<input class="name" placeholder="Course name"></label>
+    <label>Credit hours<input class="ch" type="number" min="1" max="6" step="1" required></label>
+    <label>Grade point<input class="gp" type="number" min="0" max="4" step="0.01" required></label>
+    <button type="button" class="plain">Remove</button>`;
+  d.querySelector("button").onclick = () => { if (rows.children.length > 1) { d.remove(); result.textContent = ""; } };
+  rows.append(d);
+}
+document.getElementById("add").onclick = addRow;
+document.getElementById("form").addEventListener("input", () => { result.textContent = ""; });
+document.getElementById("form").onsubmit = (e) => {
+  e.preventDefault();
+  let points = 0, hours = 0;
+  [...rows.children].forEach((r) => {
+    const ch = Number(r.querySelector(".ch").value), gp = Number(r.querySelector(".gp").value);
+    hours += ch; points += ch * gp;
+  });
+  result.textContent = `GPA: ${(points / hours).toFixed(2)} (${hours} credit hours)`;
+};
+addRow(); addRow(); addRow();
+</script>
+</body></html>
